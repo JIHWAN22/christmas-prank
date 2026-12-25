@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2c">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🎄 너를 위한 크리스마스 선물">
+  <meta property="og:description" content="산타가 특별히 준비한 선물이 도착했어. 눌러서 확인해 봐!">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200&h=630&fit=crop">
+  <title>🎄 크리스마스 선물 도착!</title>
+  <style>
+    :root { color-scheme: dark; --green:#123b2c; --red:#c83e4d; --gold:#f5d98b; }
+    * { box-sizing: border-box; }
+    body {
+      margin:0; min-height:100svh; display:grid; place-items:center; overflow:hidden;
+      font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:#fff;
+      background: radial-gradient(ellipse at 50% 15%, #28634a 0%, #123b2c 48%, #071d17 100%);
+    }
+    .snow { position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .flake { position:absolute; top:-12px; color:#fff; opacity:.75; animation:fall linear infinite; }
+    @keyframes fall { to { transform:translateY(110vh) translateX(25px); } }
+    .card { width:min(92vw,520px); padding:34px 24px 30px; text-align:center; position:relative; z-index:1; }
+    .eyebrow { color:var(--gold); letter-spacing:.18em; font-size:.76rem; font-weight:800; }
+    h1 { margin:10px 0 8px; font-size:clamp(2rem,8vw,3rem); line-height:1.12; }
+    .sub { color:#d7e8dc; margin:0 auto 24px; line-height:1.6; }
+    .gift-wrap { min-height:250px; display:grid; place-items:center; perspective:900px; }
+    .gift { width:174px; height:150px; position:relative; cursor:pointer; transform:translateY(0); transition:transform .25s; filter:drop-shadow(0 18px 18px #0006); }
+    .gift:hover { transform:translateY(-7px) scale(1.03); }
+    .box-body { position:absolute; bottom:0; left:8px; width:158px; height:112px; border-radius:8px 8px 13px 13px; background:linear-gradient(110deg,#b9233c,#e64b5e 55%,#a91831); }
+    .box-body:before { content:""; position:absolute; left:65px; top:0; width:29px; height:100%; background:linear-gradient(90deg,#f8d982,#fff0b4,#d8a94d); }
+    .lid { position:absolute; z-index:2; left:0; top:27px; width:174px; height:34px; border-radius:7px; background:linear-gradient(110deg,#d52d49,#f05a6b 55%,#b91f39); transform-origin:12% 85%; transition:transform .8s cubic-bezier(.2,.8,.2,1); }
+    .lid:before { content:""; position:absolute; left:72px; top:0; width:30px; height:100%; background:linear-gradient(90deg,#f8d982,#fff0b4,#d8a94d); }
+    .bow { position:absolute; z-index:3; top:0; left:65px; width:45px; height:31px; }
+    .bow:before,.bow:after { content:""; position:absolute; width:27px; height:22px; border:8px solid #f5d98b; border-radius:80% 80% 20% 80%; }
+    .bow:before { left:-2px; transform:rotate(25deg); }
+    .bow:after { right:-2px; transform:scaleX(-1) rotate(25deg); }
+    .gift.open .lid { transform:translate(-35px,-75px) rotate(-28deg); }
+    .gift.open { animation:pop .55s ease; }
+    @keyframes pop { 50% { transform:translateY(-18px) scale(1.06); } }
+    .tap { color:#d7e8dc; font-size:.9rem; margin-top:8px; }
+    button {
+      border:0; border-radius:999px; padding:14px 25px; margin-top:18px;
+      color:#18271d; background:linear-gradient(180deg,#ffe9a9,#e9c66f);
+      font-weight:900; font-size:1rem; cursor:pointer; box-shadow:0 7px 0 #9d7838,0 12px 24px #0004;
+      transition:transform .15s,box-shadow .15s;
+    }
+    button:active { transform:translateY(5px); box-shadow:0 2px 0 #9d7838,0 5px 12px #0004; }
+    .result { display:none; margin:18px auto 0; animation:reveal .55s ease both; }
+    .result.show { display:block; }
+    .result h2 { color:#ffe7a0; font-size:clamp(2rem,9vw,3.4rem); margin:8px 0; text-shadow:0 4px 0 #8f2533,0 0 25px #ffd66a66; }
+    .result p { color:#e2f0e5; margin:0; }
+    @keyframes reveal { from { opacity:0; transform:translateY(18px) scale(.9); } to { opacity:1; transform:none; } }
+    .footer { color:#a9c6b3; font-size:.75rem; margin-top:28px; }
+    .hidden { display:none !important; }
+  </style>
+</head>
+<body>
+  <div class="snow" id="snow"></div>
+  <main class="card">
+    <div class="eyebrow">A LITTLE CHRISTMAS SURPRISE</div>
+    <h1>메리 크리스마스! 🎄</h1>
+    <p class="sub">너를 위해 산타가 특별한 선물을 준비했어.<br>올해도 고생 많았으니까 받아라!</p>
+    <div class="gift-wrap">
+      <div class="gift" id="gift" role="button" tabindex="0" aria-label="선물 상자 열기">
+        <div class="bow"></div><div class="lid"></div><div class="box-body"></div>
+      </div>
+    </div>
+    <div class="tap" id="tap">🎁 선물 상자를 눌러서 열어봐!</div>
+    <button id="openBtn">선물 열어보기 🎁</button>
+    <section class="result" id="result" aria-live="polite">
+      <div style="font-size:2.2rem">🤡 🎉 🤡</div>
+      <h2>응 구라야~</h2>
+      <p>ㅋㅋㅋㅋㅋㅋ 메리 크리스마스~<br>선물은 네 마음속에 있단다 ❤️</p>
+    </section>
+    <div class="footer">FROM. 산타 (아님)</div>
+  </main>
+  <script>
+    const snow = document.getElementById('snow');
+    for (let i=0;i<42;i++) {
+      const f=document.createElement('span'); f.className='flake'; f.textContent='❄';
+      f.style.left=Math.random()*100+'%';
+      f.style.fontSize=(8+Math.random()*13)+'px';
+      f.style.animationDuration=(7+Math.random()*10)+'s';
+      f.style.animationDelay=(-Math.random()*15)+'s';
+      snow.appendChild(f);
+    }
+    const gift=document.getElementById('gift');
+    const button=document.getElementById('openBtn');
+    const result=document.getElementById('result');
+    const tap=document.getElementById('tap');
+    let opened=false;
+    function openGift() {
+      if(opened) return;
+      opened=true;
+      gift.classList.add('open');
+      tap.classList.add('hidden');
+      button.classList.add('hidden');
+      setTimeout(()=>result.classList.add('show'),420);
+      for(let i=0;i<18;i++){
+        const s=document.createElement('span'); s.textContent=['✨','⭐','❄','🎊'][i%4];
+        s.style.cssText=`position:fixed;left:${10+Math.random()*80}%;top:${25+Math.random()*45}%;font-size:${16+Math.random()*20}px;pointer-events:none;animation:reveal .8s ease both;z-index:5`;
+        document.body.appendChild(s); setTimeout(()=>s.remove(),1100);
+      }
+    }
+    gift.addEventListener('click',openGift);
+    gift.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGift();}});
+    button.addEventListener('click',openGift);
+  </script>
+</body>
+</html>
